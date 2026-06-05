@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guia Completo de Estudos</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f4f0; color: #1a1a1a; font-size: 15px; line-height: 1.65; }
+
+  .top-bar { background: #2d2a7a; color: #fff; padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px rgba(0,0,0,0.18); }
+  .top-bar h1 { font-size: 18px; font-weight: 600; letter-spacing: .01em; }
+  .top-bar span { font-size: 12px; opacity: .75; }
+
+  .nav-wrap { background: #fff; border-bottom: 1px solid #e0dfd8; position: sticky; top: 57px; z-index: 99; overflow-x: auto; white-space: nowrap; }
+  .nav-inner { display: inline-flex; padding: 0 24px; gap: 0; }
+  .nav-btn { padding: 14px 18px; font-size: 13px; font-weight: 500; border: none; background: none; cursor: pointer; color: #666; border-bottom: 3px solid transparent; transition: all .15s; white-space: nowrap; }
+  .nav-btn:hover { color: #2d2a7a; background: #f0effc; }
+  .nav-btn.active { color: #2d2a7a; border-bottom-color: #2d2a7a; }
+
+  .content { max-width: 900px; margin: 0 auto; padding: 32px 24px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  h2 { font-size: 22px; font-weight: 700; color: #2d2a7a; margin-bottom: 6px; }
+  .section-sub { font-size: 14px; color: #888; margin-bottom: 28px; }
+  h3 { font-size: 17px; font-weight: 600; color: #1a1a1a; margin: 28px 0 12px; }
+  h4 { font-size: 13px; font-weight: 600; color: #555; text-transform: uppercase; letter-spacing: .06em; margin: 20px 0 10px; }
+  p { margin-bottom: 10px; color: #333; }
+
+  .card { background: #fff; border: 1px solid #e4e3db; border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; }
+  .card-title { font-size: 16px; font-weight: 600; color: #1a1a1a; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .card-title .num { width: 26px; height: 26px; background: #2d2a7a; color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; }
+
+  pre, code { font-family: 'Consolas', 'Fira Code', monospace; }
+  pre { background: #1e1e2e; color: #cdd6f4; padding: 16px 20px; border-radius: 10px; overflow-x: auto; font-size: 13px; line-height: 1.7; margin: 10px 0; }
+  code { background: #eeedf6; color: #2d2a7a; padding: 2px 6px; border-radius: 5px; font-size: 13px; }
+  .comment { color: #6272a4; }
+  .kw { color: #bd93f9; }
+  .str { color: #f1fa8c; }
+  .type { color: #8be9fd; }
+  .fn { color: #50fa7b; }
+  .num-lit { color: #ffb86c; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 10px 0; }
+  th { background: #f0effc; color: #2d2a7a; font-weight: 600; text-align: left; padding: 10px 14px; font-size: 13px; }
+  td { padding: 10px 14px; border-top: 1px solid #eeedf6; vertical-align: top; }
+  tr:hover td { background: #fafafa; }
+
+  .badge { display: inline-block; font-size: 11px; padding: 3px 9px; border-radius: 20px; font-weight: 600; }
+  .badge-green { background: #d4edda; color: #1a6b2e; }
+  .badge-red { background: #fde8e8; color: #9b1c1c; }
+  .badge-yellow { background: #fef3c7; color: #92400e; }
+  .badge-blue { background: #dbeafe; color: #1e40af; }
+  .badge-purple { background: #ede9fe; color: #5b21b6; }
+
+  .ok-box { background: #d4edda; border-left: 4px solid #1a6b2e; border-radius: 0 8px 8px 0; padding: 10px 16px; margin: 8px 0; font-size: 14px; color: #1a1a1a; }
+  .warn-box { background: #fef3c7; border-left: 4px solid #d97706; border-radius: 0 8px 8px 0; padding: 10px 16px; margin: 8px 0; font-size: 14px; }
+  .err-box { background: #fde8e8; border-left: 4px solid #dc2626; border-radius: 0 8px 8px 0; padding: 10px 16px; margin: 8px 0; font-size: 14px; }
+  .info-box { background: #dbeafe; border-left: 4px solid #2563eb; border-radius: 0 8px 8px 0; padding: 10px 16px; margin: 8px 0; font-size: 14px; }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .three-col { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  @media(max-width:600px){ .two-col,.three-col { grid-template-columns: 1fr; } }
+
+  .col-box { background: #f8f7ff; border: 1px solid #ddd8f8; border-radius: 10px; padding: 16px; }
+  .col-box h5 { font-size: 14px; font-weight: 600; color: #2d2a7a; margin-bottom: 8px; }
+  .col-box p, .col-box li { font-size: 13px; color: #444; }
+
+  .rule-row { display: flex; align-items: flex-start; gap: 10px; padding: 7px 0; border-bottom: 1px solid #f0efe8; font-size: 14px; }
+  .rule-row:last-child { border-bottom: none; }
+  .rule-icon { width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; flex-shrink: 0; margin-top: 2px; }
+  .ri-ok { background: #d4edda; color: #1a6b2e; }
+  .ri-err { background: #fde8e8; color: #dc2626; }
+  .ri-warn { background: #fef3c7; color: #d97706; }
+
+  .spec-row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 8px; margin-bottom: 6px; }
+  .spec-label { font-weight: 600; min-width: 110px; font-size: 14px; }
+  .spec-bar-bg { flex: 1; height: 12px; background: #e8e7f0; border-radius: 6px; overflow: hidden; }
+  .spec-bar { height: 12px; border-radius: 6px; }
+  .spec-pts { font-size: 12px; color: #888; min-width: 80px; text-align: right; }
+
+  .trace-table { width: 100%; border-collapse: collapse; font-size: 14px; font-family: monospace; }
+  .trace-table th { background: #1e1e2e; color: #cdd6f4; padding: 8px 14px; text-align: left; }
+  .trace-table td { padding: 8px 14px; border-top: 1px solid #eeedf6; }
+  .trace-table .hi { background: #f0effc; font-weight: 600; color: #2d2a7a; }
+  .trace-table .zero { color: #bbb; }
+
+  .modifier-block { display: flex; align-items: flex-start; gap: 12px; padding: 12px 16px; border-radius: 8px; margin-bottom: 6px; background: #f8f7ff; border: 1px solid #e0dff8; }
+  .mod-name { font-family: monospace; font-weight: 700; font-size: 14px; min-width: 130px; }
+  .mod-desc { font-size: 13px; color: #444; }
+
+  .quiz-wrap .q-card { background: #fff; border: 1px solid #e4e3db; border-radius: 12px; padding: 20px 24px; margin-bottom: 16px; }
+  .q-text { font-size: 15px; font-weight: 600; margin-bottom: 14px; color: #1a1a1a; }
+  .q-opt { display: block; width: 100%; text-align: left; padding: 11px 16px; margin-bottom: 8px; border: 1.5px solid #ddd; border-radius: 8px; background: #fafafa; cursor: pointer; font-size: 14px; color: #1a1a1a; transition: all .15s; }
+  .q-opt:hover { border-color: #2d2a7a; background: #f0effc; }
+  .q-opt.correct { background: #d4edda; border-color: #1a6b2e; color: #1a6b2e; font-weight: 600; }
+  .q-opt.wrong { background: #fde8e8; border-color: #dc2626; color: #dc2626; }
+  .q-feedback { font-size: 13px; padding: 10px 14px; border-radius: 8px; margin-top: 6px; }
+  .q-feedback.ok { background: #d4edda; color: #1a6b2e; }
+  .q-feedback.err { background: #fde8e8; color: #9b1c1c; }
+  .progress-bar-wrap { background: #e8e7f0; border-radius: 8px; height: 8px; margin-bottom: 20px; overflow: hidden; }
+  .progress-bar { height: 8px; background: #2d2a7a; border-radius: 8px; transition: width .4s; }
+  .score-card { background: #f0effc; border: 2px solid #2d2a7a; border-radius: 14px; padding: 28px; text-align: center; margin-top: 20px; }
+  .score-num { font-size: 52px; font-weight: 800; color: #2d2a7a; }
+  .score-label { font-size: 18px; color: #555; margin-top: 4px; }
+  .score-msg { font-size: 15px; margin-top: 10px; color: #333; }
+  .btn { padding: 10px 22px; border-radius: 8px; border: none; cursor: pointer; font-size: 14px; font-weight: 600; transition: all .15s; }
+  .btn-primary { background: #2d2a7a; color: #fff; }
+  .btn-primary:hover { background: #1e1c5a; }
+  .btn-outline { background: #fff; color: #2d2a7a; border: 1.5px solid #2d2a7a; }
+  .btn-outline:hover { background: #f0effc; }
+
+  .checklist-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid #f0efe8; cursor: pointer; }
+  .checklist-item:last-child { border-bottom: none; }
+  .checklist-item input { width: 16px; height: 16px; margin-top: 2px; accent-color: #2d2a7a; flex-shrink: 0; }
+  .checklist-item span { font-size: 14px; color: #333; }
+  .checklist-item.done span { text-decoration: line-through; color: #aaa; }
+  .check-section-title { font-size: 15px; font-weight: 700; color: #2d2a7a; margin: 20px 0 8px; padding-bottom: 6px; border-bottom: 2px solid #e0dff8; }
+  .progress-pct { font-size: 13px; color: #888; margin-bottom: 12px; }
+
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before { content: ''; position: absolute; left: 8px; top: 0; bottom: 0; width: 2px; background: #e0dff8; }
+  .tl-item { position: relative; margin-bottom: 16px; }
+  .tl-dot { position: absolute; left: -24px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: #2d2a7a; border: 2px solid #fff; box-shadow: 0 0 0 2px #2d2a7a; }
+  .tl-title { font-weight: 600; font-size: 14px; margin-bottom: 4px; }
+  .tl-body { font-size: 13px; color: #555; }
+
+  .tag { display: inline-block; background: #f0effc; color: #2d2a7a; font-size: 12px; padding: 2px 8px; border-radius: 20px; margin: 2px; font-weight: 500; }
+
+  hr.divider { border: none; border-top: 1px solid #eeedf6; margin: 24px 0; }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <h1>📚 Guia Completo de Estudos — Prova</h1>
+  <span id="clock"></span>
+</div>
+
+<div class="nav-wrap">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="show('cs')">C# &amp; POO</button>
+    <button class="nav-btn" onclick="show('estruturas')">Estruturas</button>
+    <button class="nav-btn" onclick="show('arquivos')">Arquivos C#</button>
+    <button class="nav-btn" onclick="show('algo')">Algoritmos</button>
+    <button class="nav-btn" onclick="show('css')">CSS</button>
+    <button class="nav-btn" onclick="show('web')">Web &amp; HTTP</button>
+    <button class="nav-btn" onclick="show('binario')">Binário</button>
+    <button class="nav-btn" onclick="show('org')">Organizações</button>
+    <button class="nav-btn" onclick="show('si')">Sist. de Info.</button>
+    <button class="nav-btn" onclick="show('discursiva')">Discursivas</button>
+    <button class="nav-btn" onclick="show('quiz')">Simulado 🎯</button>
+    <button class="nav-btn" onclick="show('check')">Checklist ✓</button>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ===================== C# & POO ===================== -->
+<div class="section active" id="s-cs">
+  <h2>C# — Orientação a Objetos</h2>
+  <p class="section-sub">Visibilidade de membros, encapsulamento, classes, objetos, construtores, propriedades</p>
+
+  <div class="card">
+    <div class="card-title"><div class="num">1</div> Modificadores de acesso — tabela completa</div>
+    <div class="modifier-block"><span class="mod-name" style="color:#dc2626">private</span><div class="mod-desc"><strong>Padrão para atributos e métodos.</strong> Somente a própria classe pode acessar. Usado para atributos internos e dados sensíveis.</div></div>
+    <div class="modifier-block"><span class="mod-name" style="color:#1a6b2e">public</span><div class="mod-desc">Qualquer código de qualquer lugar pode acessar. Usado para métodos de interface pública.</div></div>
+    <div class="modifier-block"><span class="mod-name" style="color:#5b21b6">protected</span><div class="mod-desc">A classe e suas subclasses (herança). Usado para membros herdáveis.</div></div>
+    <div class="modifier-block"><span class="mod-name" style="color:#1e40af">internal</span><div class="mod-desc">Qualquer código no mesmo assembly/projeto. Usado para classes utilitárias internas.</div></div>
+    <div class="modifier-block"><span class="mod-name" style="color:#92400e">protected internal</span><div class="mod-desc">Mesmo assembly OU subclasses. Combinação de protected + internal.</div></div>
+    <div class="modifier-block"><span class="mod-name" style="color:#333">private protected</span><div class="mod-desc">Apenas subclasses dentro do mesmo assembly. O mais restritivo após private.</div></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">2</div> Regras de ouro — caem na prova!</div>
+    <div class="rule-row"><div class="rule-icon ri-ok">✓</div><span>Atributos são <code>private</code> por padrão em C# — sem modificador explícito = private</span></div>
+    <div class="rule-row"><div class="rule-icon ri-ok">✓</div><span>Métodos são <code>private</code> por padrão em C#</span></div>
+    <div class="rule-row"><div class="rule-icon ri-ok">✓</div><span>Um membro <code>private</code> PODE acessar membros <code>public</code> da MESMA classe — sem restrição</span></div>
+    <div class="rule-row"><div class="rule-icon ri-ok">✓</div><span>Um membro <code>public</code> PODE acessar membros <code>private</code> da MESMA classe — sem restrição</span></div>
+    <div class="rule-row"><div class="rule-icon ri-err">✗</div><span>Atributos <strong>NÃO</strong> são public por padrão — pegadinha clássica de prova!</span></div>
+    <div class="rule-row"><div class="rule-icon ri-err">✗</div><span>Membros <code>private</code> <strong>NÃO</strong> são acessíveis por código de outros namespaces/classes externas</span></div>
+    <div class="rule-row"><div class="rule-icon ri-err">✗</div><span>Um membro <code>public</code> <strong>NÃO</strong> fica restrito a acessar apenas outros públicos — pode tudo dentro da mesma classe</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">3</div> Classe vs Objeto — diferença fundamental</div>
+    <div class="two-col">
+      <div class="col-box">
+        <h5>🏗️ Classe = molde / planta</h5>
+        <p>Define atributos e métodos. Não ocupa memória diretamente. É o template, a receita. Existe em tempo de compilação.</p>
+        <pre style="margin-top:8px"><span class="kw">public class</span> <span class="type">ContaBancaria</span>
+{
+    <span class="kw">private</span> <span class="type">double</span> saldo;
+    <span class="kw">public void</span> <span class="fn">Depositar</span>(<span class="type">double</span> v)
+    { saldo += v; }
+}</pre>
+      </div>
+      <div class="col-box">
+        <h5>🏠 Objeto = instância / casa construída</h5>
+        <p>Criado com <code>new</code>. Ocupa memória em tempo de execução. Cada objeto é independente dos outros.</p>
+        <pre style="margin-top:8px"><span class="type">ContaBancaria</span> c1 = <span class="kw">new</span> <span class="type">ContaBancaria</span>();
+<span class="type">ContaBancaria</span> c2 = <span class="kw">new</span> <span class="type">ContaBancaria</span>();
+<span class="comment">// c1 e c2 são independentes</span>
+c1.<span class="fn">Depositar</span>(1000);
+c2.<span class="fn">Depositar</span>(500);</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">4</div> Encapsulamento — os três pilares</div>
+    <div class="rule-row"><div class="rule-icon ri-ok">1</div><span><strong>Atributos PRIVADOS</strong> — ninguém acessa os dados diretamente de fora</span></div>
+    <div class="rule-row"><div class="rule-icon ri-ok">2</div><span><strong>Métodos PÚBLICOS</strong> — interface controlada para interagir com o objeto</span></div>
+    <div class="rule-row"><div class="rule-icon ri-ok">3</div><span><strong>Validação interna</strong> — o objeto garante a consistência dos seus próprios dados</span></div>
+    <div class="two-col" style="margin-top:12px">
+      <div>
+        <div class="err-box" style="margin-bottom:6px">❌ SEM encapsulamento</div>
+        <pre><span class="kw">public double</span> saldo; <span class="comment">// exposto!</span>
+
+<span class="comment">// qualquer um muda:</span>
+conta.saldo = -99999;
+conta.saldo = <span class="type">double</span>.MaxValue;</pre>
+      </div>
+      <div>
+        <div class="ok-box" style="margin-bottom:6px">✓ COM encapsulamento</div>
+        <pre><span class="kw">private double</span> saldo;
+
+<span class="kw">public void</span> <span class="fn">Depositar</span>(<span class="type">double</span> v) {
+    <span class="kw">if</span> (v > 0) saldo += v; <span class="comment">// valida!</span>
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">5</div> Construtor — inicialização garantida</div>
+    <p>O construtor tem o <strong>mesmo nome da classe</strong>, sem tipo de retorno. Inicializa o objeto no momento do <code>new</code>.</p>
+    <pre><span class="kw">public class</span> <span class="type">Veiculo</span>
+{
+    <span class="kw">private string</span> placa;
+    <span class="kw">private string</span> modelo;
+    <span class="kw">private int</span> anoFabricacao;
+    <span class="kw">private double</span> capacidadeMaximaCarga;
+
+    <span class="comment">// Construtor — mesmo nome da classe, sem retorno</span>
+    <span class="kw">public</span> <span class="fn">Veiculo</span>(<span class="type">string</span> placa, <span class="type">string</span> modelo, <span class="type">int</span> ano, <span class="type">double</span> carga)
+    {
+        <span class="kw">this</span>.placa = placa;
+        <span class="kw">this</span>.modelo = modelo;
+        <span class="kw">this</span>.anoFabricacao = ano;
+        <span class="kw">this</span>.capacidadeMaximaCarga = carga;
+    }
+
+    <span class="comment">// Setter com validação</span>
+    <span class="kw">public void</span> <span class="fn">SetCapacidade</span>(<span class="type">double</span> valor)
+    {
+        <span class="kw">if</span> (valor > 0) capacidadeMaximaCarga = valor;
+    }
+
+    <span class="kw">public double</span> <span class="fn">GetCapacidade</span>() => capacidadeMaximaCarga;
+}
+
+<span class="comment">// Uso:</span>
+<span class="type">Veiculo</span> v = <span class="kw">new</span> <span class="fn">Veiculo</span>(<span class="str">"ABC-1234"</span>, <span class="str">"Caminhão"</span>, 2020, 5000.0);</pre>
+    <div class="ok-box">Classe com construtor garante que todos os atributos são definidos no momento da criação. Não há objeto "incompleto".</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">6</div> Propriedades — get/set elegante em C#</div>
+    <pre><span class="kw">public class</span> <span class="type">Produto</span>
+{
+    <span class="comment">// Campo de apoio (backing field)</span>
+    <span class="kw">private double</span> preco;
+    <span class="kw">private string</span> nome;
+
+    <span class="comment">// Propriedade com validação</span>
+    <span class="kw">public double</span> Preco
+    {
+        <span class="kw">get</span> { <span class="kw">return</span> preco; }
+        <span class="kw">set</span> { <span class="kw">if</span> (value > 0) preco = value; }
+    }
+
+    <span class="comment">// Propriedade automática (sem validação)</span>
+    <span class="kw">public string</span> Nome { <span class="kw">get</span>; <span class="kw">set</span>; }
+
+    <span class="comment">// Propriedade somente leitura</span>
+    <span class="kw">public bool</span> Disponivel { <span class="kw">get</span>; <span class="kw">private set</span>; }
+}
+
+<span class="type">Produto</span> p = <span class="kw">new</span> <span class="type">Produto</span>();
+p.Nome = <span class="str">"Notebook"</span>;
+p.Preco = 3500;    <span class="comment">// OK — passa na validação</span>
+p.Preco = -100;    <span class="comment">// Ignorado — valor negativo rejeitado</span></pre>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">7</div> Exemplo completo — questão do simulado</div>
+    <pre><span class="kw">public class</span> <span class="type">ItemCompra</span>
+{
+    <span class="comment">// Propriedades automáticas públicas</span>
+    <span class="kw">public string</span> NomeProduto { <span class="kw">get</span>; <span class="kw">set</span>; }
+    <span class="kw">public decimal</span> PrecoUnitario { <span class="kw">get</span>; <span class="kw">set</span>; }  <span class="comment">// decimal para dinheiro!</span>
+    <span class="kw">public int</span> Quantidade { <span class="kw">get</span>; <span class="kw">set</span>; }
+
+    <span class="comment">// Método que RETORNA decimal (não void!)</span>
+    <span class="kw">public decimal</span> <span class="fn">CalcularValorTotal</span>()
+    {
+        <span class="kw">return</span> PrecoUnitario * Quantidade; <span class="comment">// multiplicação, não divisão!</span>
+    }
+}</pre>
+    <div class="warn-box">⚠️ Armadilhas da questão: usar <code>int</code> em vez de <code>decimal</code> para preço; usar <code>void</code> em vez de <code>decimal</code> como retorno; usar divisão em vez de multiplicação; adicionar parâmetro <code>desconto</code> desnecessário.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">8</div> Leitura de dados em C#</div>
+    <table>
+      <tr><th>Tipo</th><th>Código correto</th><th>Errado</th></tr>
+      <tr><td>Inteiro</td><td><code>int.Parse(Console.ReadLine())</code></td><td><code>integer.Parse()</code> / <code>Console.ReadInteger()</code></td></tr>
+      <tr><td>Double</td><td><code>double.Parse(Console.ReadLine())</code></td><td><code>Double.parse()</code></td></tr>
+      <tr><td>String</td><td><code>Console.ReadLine()</code></td><td>—</td></tr>
+      <tr><td>Decimal</td><td><code>decimal.Parse(Console.ReadLine())</code></td><td>—</td></tr>
+    </table>
+    <div class="ok-box">Padrão sempre: <strong>Tipo.Parse(Console.ReadLine())</strong> — primeiro lê string, depois converte.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">9</div> Modularização — funções com responsabilidade única</div>
+    <pre><span class="comment">// ✓ BOM — cada função faz UMA coisa</span>
+<span class="kw">static double</span> <span class="fn">CalcularImposto</span>(<span class="type">double</span> valor, <span class="type">bool</span> tributavel)
+{
+    <span class="kw">if</span> (tributavel) <span class="kw">return</span> valor * 0.12;
+    <span class="kw">return</span> 0;
+}
+
+<span class="kw">static double</span> <span class="fn">CalcularValorFinal</span>(<span class="type">double</span> valor, <span class="type">bool</span> tributavel)
+{
+    <span class="type">double</span> imposto = <span class="fn">CalcularImposto</span>(valor, tributavel); <span class="comment">// reutiliza!</span>
+    <span class="kw">return</span> valor + imposto;
+}</pre>
+    <table style="margin-top:12px">
+      <tr><th>Benefício</th><th>Explicação</th></tr>
+      <tr><td><span class="badge badge-green">Reutilização</span></td><td>A mesma função chamada em múltiplos contextos</td></tr>
+      <tr><td><span class="badge badge-blue">Testabilidade</span></td><td>Funções isoladas são mais fáceis de testar</td></tr>
+      <tr><td><span class="badge badge-purple">Manutenção</span></td><td>Alterar uma regra muda apenas um lugar</td></tr>
+      <tr><td><span class="badge badge-yellow">Legibilidade</span></td><td>Código dividido em partes menores é mais claro</td></tr>
+      <tr><td><span class="badge badge-red">❌ NÃO é benefício</span></td><td>Aumento da complexidade — modularização REDUZ complexidade</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ===================== ESTRUTURAS ===================== -->
+<div class="section" id="s-estruturas">
+  <h2>Estruturas de Dados</h2>
+  <p class="section-sub">Homogêneas (vetores, matrizes) e heterogêneas (structs)</p>
+
+  <div class="card">
+    <div class="card-title"><div class="num">1</div> Homogêneas — apenas UM tipo</div>
+    <p>Armazenam elementos de <strong>um único tipo</strong> de dado. O tipo é definido na declaração e não pode ser alterado.</p>
+    <h4>Vetores (array unidimensional)</h4>
+    <pre><span class="type">int</span>[] numeros = <span class="kw">new</span> <span class="type">int</span>[5];       <span class="comment">// 5 inteiros: índices 0 a 4</span>
+numeros[0] = 10;
+numeros[4] = 50;
+<span class="comment">// numeros[2] = "texto"; → ERRO! só aceita int</span>
+
+<span class="type">string</span>[] nomes = { <span class="str">"Ana"</span>, <span class="str">"Bruno"</span>, <span class="str">"Carlos"</span> };
+<span class="type">double</span>[] salarios = <span class="kw">new</span> <span class="type">double</span>[100];</pre>
+    <h4>Matrizes (array multidimensional)</h4>
+    <pre><span class="type">int</span>[,] matriz = <span class="kw">new</span> <span class="type">int</span>[3, 3];   <span class="comment">// 3x3 = 9 inteiros</span>
+matriz[0, 0] = 1;
+matriz[1, 2] = 5;
+matriz[2, 2] = 9;</pre>
+    <div class="warn-box">⚠️ Conversão explícita de tipo <strong>não torna</strong> um vetor heterogêneo — a estrutura continua homogênea, apenas o valor armazenado muda.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">2</div> Heterogêneas — MÚLTIPLOS tipos (Struct)</div>
+    <p>Armazenam elementos de <strong>tipos diferentes</strong> em uma única entidade. Principal exemplo em C#: <code>struct</code>.</p>
+    <pre><span class="kw">struct</span> <span class="type">Produto</span>
+{
+    <span class="kw">public string</span> Nome;      <span class="comment">// tipo string</span>
+    <span class="kw">public double</span> Preco;     <span class="comment">// tipo double</span>
+    <span class="kw">public int</span> Estoque;      <span class="comment">// tipo int</span>
+    <span class="kw">public bool</span> Disponivel;  <span class="comment">// tipo bool</span>
+}
+
+<span class="type">Produto</span> p;
+p.Nome = <span class="str">"Notebook"</span>;
+p.Preco = 3500.00;
+p.Estoque = 15;
+p.Disponivel = <span class="kw">true</span>;</pre>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">3</div> Tabela comparativa</div>
+    <table>
+      <tr><th>Característica</th><th>Homogênea (Array)</th><th>Heterogênea (Struct)</th></tr>
+      <tr><td>Tipos de dados</td><td>Apenas UM tipo</td><td>MÚLTIPLOS tipos</td></tr>
+      <tr><td>Exemplos C#</td><td><code>int[]</code>, <code>string[]</code>, <code>double[,]</code></td><td><code>struct Pessoa</code>, <code>struct Produto</code></td></tr>
+      <tr><td>Acesso</td><td>Por índice: <code>arr[0]</code></td><td>Por campo: <code>p.Nome</code></td></tr>
+      <tr><td>Uso típico</td><td>Lista de itens do mesmo tipo</td><td>Registro com campos variados</td></tr>
+      <tr><td>Tamanho</td><td>Definido na criação</td><td>Campos definidos no struct</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ===================== ARQUIVOS ===================== -->
+<div class="section" id="s-arquivos">
+  <h2>Manipulação de Arquivos em C#</h2>
+  <p class="section-sub">StreamWriter (escrita) e StreamReader (leitura) — namespace System.IO</p>
+
+  <div class="card">
+    <div class="card-title"><div class="num">1</div> StreamWriter — escrita em arquivo</div>
+    <table>
+      <tr><th>Código</th><th>Comportamento</th><th>Uso</th></tr>
+      <tr><td><code>new StreamWriter("f.txt")</code></td><td>Sobrescreve (apaga tudo)</td><td>Criar do zero</td></tr>
+      <tr><td><code>new StreamWriter("f.txt", false)</code></td><td>Sobrescreve (apaga tudo)</td><td>Criar do zero</td></tr>
+      <tr><td><code>new StreamWriter("f.txt", true)</code> <span class="badge badge-green">PROVA</span></td><td>Acrescenta ao final</td><td>Logs, históricos</td></tr>
+    </table>
+    <pre><span class="comment">// Acrescenta ao final — mantém conteúdo anterior</span>
+<span class="type">StreamWriter</span> arquivo = <span class="kw">new</span> <span class="type">StreamWriter</span>(<span class="str">"dados.txt"</span>, <span class="kw">true</span>);
+arquivo.<span class="fn">WriteLine</span>(<span class="str">"Nova linha"</span>);   <span class="comment">// escreve COM quebra</span>
+arquivo.<span class="fn">Write</span>(<span class="str">"Sem quebra"</span>);      <span class="comment">// escreve SEM quebra</span>
+arquivo.<span class="fn">Close</span>();                   <span class="comment">// SEMPRE feche!</span>
+
+<span class="comment">// Melhor prática — using fecha automaticamente</span>
+<span class="kw">using</span> (<span class="type">StreamWriter</span> sw = <span class="kw">new</span> <span class="type">StreamWriter</span>(<span class="str">"log.txt"</span>, <span class="kw">true</span>))
+{
+    sw.<span class="fn">WriteLine</span>(<span class="str">"Registro: "</span> + <span class="type">DateTime</span>.Now);
+} <span class="comment">// fecha aqui automaticamente</span></pre>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">2</div> StreamReader — leitura de arquivo</div>
+    <pre><span class="comment">// StreamReader NÃO tem parâmetro append!</span>
+<span class="type">StreamReader</span> arquivo = <span class="kw">new</span> <span class="type">StreamReader</span>(<span class="str">"dados.txt"</span>);
+<span class="type">string</span> linha;
+<span class="kw">while</span> ((linha = arquivo.<span class="fn">ReadLine</span>()) != <span class="kw">null</span>)
+{
+    <span class="type">Console</span>.<span class="fn">WriteLine</span>(linha);
+}
+arquivo.<span class="fn">Close</span>();
+
+<span class="comment">// Ler arquivo inteiro de uma vez:</span>
+<span class="type">string</span> tudo = arquivo.<span class="fn">ReadToEnd</span>();</pre>
+    <div class="err-box">❌ <code>new StreamReader("dados.txt", true)</code> — ERRADO! StreamReader não tem parâmetro append. Isso é uma questão armadilha frequente.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">3</div> Resumo dos métodos</div>
+    <table>
+      <tr><th>Classe</th><th>Método</th><th>O que faz</th></tr>
+      <tr><td>StreamWriter</td><td><code>Write(texto)</code></td><td>Escreve sem quebra de linha</td></tr>
+      <tr><td>StreamWriter</td><td><code>WriteLine(texto)</code></td><td>Escreve com quebra de linha</td></tr>
+      <tr><td>StreamWriter</td><td><code>Close()</code></td><td>Fecha e salva o arquivo</td></tr>
+      <tr><td>StreamReader</td><td><code>ReadLine()</code></td><td>Lê uma linha (retorna null no fim)</td></tr>
+      <tr><td>StreamReader</td><td><code>ReadToEnd()</code></td><td>Lê o arquivo inteiro como string</td></tr>
+      <tr><td>StreamReader</td><td><code>Close()</code></td><td>Fecha o arquivo</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ===================== ALGORITMOS ===================== -->
+<div class="section" id="s-algo">
+  <h2>Algoritmos — Laços e Estruturas de Controle</h2>
+  <p class="section-sub">Laços aninhados, trace table, do-while, condicionais</p>
+
+  <div class="card">
+    <div class="card-title"><div class="num">1</div> Exemplo clássico — simulado 1 (trace completo)</div>
+    <pre><span class="kw">for</span> (i = 1; i &lt;= 7; i++) {
+    <span class="kw">for</span> (j = i + 1; j &lt;= 6; j++) {
+        <span class="type">Console</span>.<span class="fn">WriteLine</span>(<span class="str">"PUC Minas"</span>);
+    }
+}</pre>
+    <table class="trace-table">
+      <tr><th>i</th><th>j começa em</th><th>j vai até</th><th>Execuções</th></tr>
+      <tr><td>1</td><td>2</td><td>6</td><td class="hi">5 vezes (j=2,3,4,5,6)</td></tr>
+      <tr><td>2</td><td>3</td><td>6</td><td class="hi">4 vezes (j=3,4,5,6)</td></tr>
+      <tr><td>3</td><td>4</td><td>6</td><td class="hi">3 vezes (j=4,5,6)</td></tr>
+      <tr><td>4</td><td>5</td><td>6</td><td class="hi">2 vezes (j=5,6)</td></tr>
+      <tr><td>5</td><td>6</td><td>6</td><td class="hi">1 vez (j=6)</td></tr>
+      <tr><td>6</td><td>7</td><td>6</td><td class="zero">0 (7 &gt; 6, não entra)</td></tr>
+      <tr><td>7</td><td>8</td><td>6</td><td class="zero">0 (8 &gt; 6, não entra)</td></tr>
+      <tr style="background:#f0effc"><td colspan="3"><strong>TOTAL</strong></td><td><strong>5+4+3+2+1+0+0 = 15 exibições</strong></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">2</div> Discursiva simulado 1 — for(i=1;i&lt;=6) / for(j=i;j&lt;=5)</div>
+    <pre><span class="kw">for</span>(<span class="type">int</span> i = 1; i &lt;= 6; i++) {
+    <span class="kw">for</span>(<span class="type">int</span> j = i; j &lt;= 5; j++) {
+        <span class="type">Console</span>.<span class="fn">WriteLine</span>(<span class="str">"PUC"</span>);
+    }
+}</pre>
+    <table class="trace-table">
+      <tr><th>i</th><th>j começa em</th><th>j vai até</th><th>Execuções</th></tr>
+      <tr><td>1</td><td>1</td><td>5</td><td class="hi">5 vezes (j=1,2,3,4,5)</td></tr>
+      <tr><td>2</td><td>2</td><td>5</td><td class="hi">4 vezes (j=2,3,4,5)</td></tr>
+      <tr><td>3</td><td>3</td><td>5</td><td class="hi">3 vezes (j=3,4,5)</td></tr>
+      <tr><td>4</td><td>4</td><td>5</td><td class="hi">2 vezes (j=4,5)</td></tr>
+      <tr><td>5</td><td>5</td><td>5</td><td class="hi">1 vez (j=5)</td></tr>
+      <tr><td>6</td><td>6</td><td>5</td><td class="zero">0 (6 &gt; 5, não entra)</td></tr>
+      <tr style="background:#f0effc"><td colspan="3"><strong>TOTAL</strong></td><td><strong>5+4+3+2+1+0 = 15 exibições</strong></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">3</div> Questão discursiva com variável soma (simulado 2)</div>
+    <pre>soma = 0;
+<span class="kw">for</span> (i = 0; i &lt; 5; i++) {
+    <span class="kw">for</span> (j = i; j &lt; 4; j++) {
+        soma = soma + (i * j);
+    }
+}</pre>
+    <table class="trace-table">
+      <tr><th>i</th><th>j (começa em i, vai até 3)</th><th>Produtos i*j</th><th>Soma parcial</th></tr>
+      <tr><td>0</td><td>j=0,1,2,3</td><td>0*0+0*1+0*2+0*3 = 0</td><td class="hi">soma = 0</td></tr>
+      <tr><td>1</td><td>j=1,2,3</td><td>1*1+1*2+1*3 = 1+2+3 = 6</td><td class="hi">soma = 6</td></tr>
+      <tr><td>2</td><td>j=2,3</td><td>2*2+2*3 = 4+6 = 10</td><td class="hi">soma = 16</td></tr>
+      <tr><td>3</td><td>j=3</td><td>3*3 = 9</td><td class="hi">soma = 25</td></tr>
+      <tr><td>4</td><td>j começa em 4, mas 4 &lt; 4 é FALSO</td><td>não executa</td><td class="zero">soma = 25</td></tr>
+      <tr style="background:#f0effc"><td colspan="3"><strong>RESULTADO FINAL</strong></td><td><strong>soma = 25</strong></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">4</div> Do-while — executa pelo menos uma vez</div>
+    <pre><span class="type">int</span> idade;
+<span class="kw">do</span> {
+    <span class="type">Console</span>.<span class="fn">WriteLine</span>(<span class="str">"Digite uma idade: "</span>);
+    idade = <span class="type">int</span>.<span class="fn">Parse</span>(<span class="type">Console</span>.<span class="fn">ReadLine</span>());
+    <span class="kw">if</span> (idade >= 18)
+        <span class="type">Console</span>.<span class="fn">WriteLine</span>(<span class="str">"Maior de idade"</span>);
+    <span class="kw">else</span>
+        <span class="type">Console</span>.<span class="fn">WriteLine</span>(<span class="str">"Menor de idade"</span>);
+} <span class="kw">while</span> (idade != -1);</pre>
+    <table>
+      <tr><th>Afirmativa</th><th>Verdadeiro?</th><th>Explicação</th></tr>
+      <tr><td>"Executa exatamente 50 vezes"</td><td><span class="badge badge-red">FALSO</span></td><td>Executa até digitar -1, não 50 vezes</td></tr>
+      <tr><td>"Se idade=-1, imprime Maior E Menor"</td><td><span class="badge badge-red">FALSO</span></td><td>-1 &lt; 18 → só imprime "Menor de idade"</td></tr>
+      <tr><td>"Se idade=16, imprime Menor de idade"</td><td><span class="badge badge-green">VERDADEIRO</span></td><td>16 &lt; 18 → entra no else</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">5</div> Método para trace — 4 passos infalíveis</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">1. Identifique os limites do laço externo</div><div class="tl-body">Quando i começa? Quando termina? Qual o incremento?</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">2. Para cada valor de i, calcule os limites do laço interno</div><div class="tl-body">Anote: j começa em X, termina quando Y, portanto executa Z vezes</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">3. Monte a tabela linha a linha</div><div class="tl-body">Uma linha por valor de i — nunca pule linhas mesmo que a resposta seja 0</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">4. Some todos os valores da coluna "execuções"</div><div class="tl-body">Esse é o resultado final. Confira a soma com calma.</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CSS ===================== -->
+<div class="section" id="s-css">
+  <h2>CSS — Especificidade de Seletores</h2>
+  <p class="section-sub">Hierarquia de seletores, !important, ordem de aplicação das regras</p>
+
+  <div class="card">
+    <div class="card-title"><div class="num">1</div> Hierarquia de especificidade — do maior para o menor</div>
+    <div class="spec-row" style="background:#fde8e8">
+      <span class="spec-label" style="color:#dc2626">ID <code>#aviso</code></span>
+      <div class="spec-bar-bg"><div class="spec-bar" style="width:100%;background:#dc2626"></div></div>
+      <span class="spec-pts">Pontuação (0,1,0)</span>
+    </div>
+    <div class="spec-row" style="background:#fef3c7">
+      <span class="spec-label" style="color:#d97706">Classe <code>.destaque</code></span>
+      <div class="spec-bar-bg"><div class="spec-bar" style="width:60%;background:#d97706"></div></div>
+      <span class="spec-pts">Pontuação (0,0,1)</span>
+    </div>
+    <div class="spec-row" style="background:#dbeafe">
+      <span class="spec-label" style="color:#1e40af">Tag <code>p, h1</code></span>
+      <div class="spec-bar-bg"><div class="spec-bar" style="width:30%;background:#1e40af"></div></div>
+      <span class="spec-pts">Pontuação (0,0,1)*</span>
+    </div>
+    <p style="font-size:12px;color:#888;margin-top:6px">*Classe e tag têm mesma notação mas classe > tag por precedência histórica do CSS</p>
+    <div class="ok-box" style="margin-top:10px"><strong>Regra de ouro:</strong> A ordem no arquivo CSS NÃO importa. O que importa é o TIPO de seletor. ID sempre vence classe, que sempre vence tag.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">2</div> Tabela completa de especificidade</div>
+    <table>
+      <tr><th>Tipo de seletor</th><th>Pontuação (a,b,c)</th><th>Exemplo</th></tr>
+      <tr><td>Estilo inline <code>style=""</code></td><td><strong>(1,0,0)</strong> — MÁXIMA</td><td><code>&lt;p style="color:red"&gt;</code></td></tr>
+      <tr><td>ID</td><td><strong>(0,1,0)</strong></td><td><code>#aviso</code>, <code>#header</code></td></tr>
+      <tr><td>Classe</td><td><strong>(0,0,1)</strong></td><td><code>.destaque</code>, <code>.menu</code></td></tr>
+      <tr><td>Atributo</td><td><strong>(0,0,1)</strong></td><td><code>[type="text"]</code></td></tr>
+      <tr><td>Pseudo-classe</td><td><strong>(0,0,1)</strong></td><td><code>:hover</code>, <code>:focus</code></td></tr>
+      <tr><td>Elemento/tag</td><td><strong>(0,0,1)</strong> menor</td><td><code>p</code>, <code>h1</code>, <code>div</code></td></tr>
+      <tr><td>Pseudo-elemento</td><td><strong>(0,0,1)</strong> menor</td><td><code>::before</code>, <code>::after</code></td></tr>
+      <tr><td>Universal <code>*</code></td><td><strong>(0,0,0)</strong></td><td><code>* { margin: 0 }</code></td></tr>
+      <tr><td><code>!important</code></td><td>Sobrepõe TUDO</td><td><code>color: red !important</code></td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">3</div> Exemplos dos simulados — análise completa</div>
+    <h4>Simulado 1 e 2 — mesma lógica</h4>
+    <pre><span class="comment">/* CSS — ordem no arquivo não importa para o resultado */</span>
+p         { color: black; }   <span class="comment">/* tag — menor prioridade */</span>
+.destaque { color: blue; }    <span class="comment">/* classe — prioridade média */</span>
+#aviso    { color: red; }     <span class="comment">/* ID — MAIOR prioridade → VENCE */</span>
+
+<span class="comment">&lt;!-- HTML --&gt;</span>
+&lt;p id=<span class="str">"aviso"</span> class=<span class="str">"destaque"</span>&gt;Leia com atenção.&lt;/p&gt;</pre>
+    <div class="ok-box">Cor aplicada: <strong>VERMELHO (red)</strong> — o seletor #aviso (ID) tem maior especificidade</div>
+    <hr class="divider">
+    <pre><span class="comment">/* Simulado 2 discursiva */</span>
+p           { color: black; }
+.texto      { color: blue; }
+#principal  { color: green; }  <span class="comment">/* ID → VENCE */</span>
+
+&lt;p id=<span class="str">"principal"</span> class=<span class="str">"texto"</span>&gt;Mensagem&lt;/p&gt;</pre>
+    <div class="ok-box">Cor aplicada: <strong>VERDE (green)</strong> — #principal (ID) ganha</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">4</div> !important — uso e riscos</div>
+    <pre>p { color: black <span class="kw">!important</span>; }  <span class="comment">/* sobrepõe QUALQUER outra regra */</span></pre>
+    <div class="two-col">
+      <div class="col-box">
+        <h5>Quando usar</h5>
+        <p>Apenas em casos extremos onde não se tem controle do CSS. Ex: frameworks de terceiros.</p>
+      </div>
+      <div class="col-box">
+        <h5>Por que evitar</h5>
+        <p>Dificulta manutenção. Conflito entre dois <code>!important</code>: vence o de maior especificidade. Uso excessivo = má prática.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">5</div> Como responder a discursiva de CSS</div>
+    <div class="ok-box">
+      <strong>Estrutura ideal:</strong><br>
+      a) Explique a hierarquia: "ID > Classe > Elemento/tag"<br>
+      b) Identifique qual seletor tem mais especificidade para o elemento<br>
+      c) Declare a cor resultante com justificativa<br>
+      d) Explique por que a ordem no arquivo não altera o resultado
+    </div>
+  </div>
+</div>
+
+<!-- ===================== WEB & HTTP ===================== -->
+<div class="section" id="s-web">
+  <h2>Tecnologias Web — HTML, CSS, JS, XML, HTTP</h2>
+  <p class="section-sub">As três linguagens da web, XML, métodos HTTP, posicionamento de scripts</p>
+
+  <div class="card">
+    <div class="card-title"><div class="num">1</div> As três tecnologias fundamentais</div>
+    <table>
+      <tr><th>Tecnologia</th><th>Tipo</th><th>Função</th><th>Padrão</th></tr>
+      <tr><td><strong>HTML</strong></td><td>Linguagem de marcação</td><td>Estrutura e conteúdo da página</td><td>W3C</td></tr>
+      <tr><td><strong>CSS</strong></td><td>Linguagem de estilo</td><td>Aparência, layout, apresentação</td><td>W3C</td></tr>
+      <tr><td><strong>JavaScript</strong></td><td>Linguagem de programação</td><td>Interatividade e comportamento</td><td>ECMAScript (ES)</td></tr>
+    </table>
+    <div class="info-box">JavaScript foi desenvolvida pela <strong>Netscape Communications</strong> e é baseada no padrão <strong>ECMAScript (ES)</strong>. É interpretada e executada no navegador (client-side).</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">2</div> XML — eXtensible Markup Language</div>
+    <div class="rule-row"><div class="rule-icon ri-ok">✓</div><span>Linguagem de <strong>marcação</strong> (não de programação!)</span></div>
+    <div class="rule-row"><div class="rule-icon ri-ok">✓</div><span>Padrão W3C — criada para <strong>transferência e armazenamento</strong> de dados semiestruturados</span></div>
+    <div class="rule-row"><div class="rule-icon ri-ok">✓</div><span>Autodescritiva: as tags descrevem o que os dados significam</span></div>
+    <div class="rule-row"><div class="rule-icon ri-err">✗</div><span>XML não é linguagem de programação — não executa lógica</span></div>
+    <pre style="margin-top:10px">&lt;produto&gt;
+    &lt;nome&gt;Notebook&lt;/nome&gt;
+    &lt;preco&gt;3500.00&lt;/preco&gt;
+    &lt;estoque&gt;15&lt;/estoque&gt;
+&lt;/produto&gt;</pre>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">3</div> As 3 formas de incluir JavaScript no HTML</div>
+    <table>
+      <tr><th>Forma</th><th>Como</th><th>Recomendação</th></tr>
+      <tr><td><strong>Arquivo externo</strong></td><td><code>&lt;script src="app.js"&gt;&lt;/script&gt;</code></td><td><span class="badge badge-green">✓ Melhor prática</span></td></tr>
+      <tr><td><strong>Bloco interno</strong></td><td><code>&lt;script&gt; /* código */ &lt;/script&gt;</code></td><td><span class="badge badge-yellow">Aceitável</span></td></tr>
+      <tr><td><strong>Inline</strong></td><td><code>&lt;button onclick="alert('oi')"&gt;</code></td><td><span class="badge badge-red">Evitar</span></td></tr>
+    </table>
+    <div class="ok-box"><strong>Por que arquivo externo é melhor:</strong> Separa responsabilidades (HTML=estrutura, CSS=estilo, JS=comportamento); o mesmo arquivo reutilizável em múltiplas páginas; cache do navegador; facilita manutenção e trabalho em equipe.</div>
+    <div class="warn-box">As 3 formas <strong>NÃO são equivalentes</strong>. O formato inline pode ser substituído por externo/interno mas não é equivalente em organização e manutenção.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">4</div> Posicionamento do &lt;script&gt; no HTML</div>
+    <pre>&lt;head&gt;
+    &lt;!-- Carrega ANTES do conteúdo — cuidado!
+         elementos do &lt;body&gt; ainda não existem --&gt;
+    &lt;script src=<span class="str">"script.js"</span>&gt;&lt;/script&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+    &lt;p id=<span class="str">"texto"</span>&gt;Olá&lt;/p&gt;
+
+    &lt;!-- Carrega APÓS o conteúdo — forma mais segura --&gt;
+    &lt;script src=<span class="str">"script.js"</span>&gt;&lt;/script&gt;
+&lt;/body&gt;</pre>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">5</div> Métodos HTTP — completo</div>
+    <table>
+      <tr><th>Método</th><th>Ação</th><th>Detalhes importantes</th></tr>
+      <tr><td><code>GET</code></td><td>Consulta</td><td>Solicita representação de recurso. Só retorna dados. Dados ficam na URL.</td></tr>
+      <tr><td><code>POST</code></td><td>Envio / Criação</td><td>Dados no <strong>corpo</strong> da mensagem. Não recomendado salvar atalhos.</td></tr>
+      <tr><td><code>PUT</code></td><td>Substituição total</td><td>Substitui <strong>todas</strong> as representações do recurso pela nova carga.</td></tr>
+      <tr><td><code>PATCH</code></td><td>Atualização parcial</td><td>Aplica modificações <strong>parciais</strong> em um recurso.</td></tr>
+      <tr><td><code>DELETE</code></td><td>Remoção</td><td>Remove o recurso especificado.</td></tr>
+    </table>
+    <div class="info-box"><strong>Por que não salvar atalhos de POST?</strong> Favoritos salvam apenas a URL. Requisições POST enviam dados no corpo da mensagem — ao acessar o favorito, os dados do corpo não são reenviados, gerando erro ou resultado incorreto.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">6</div> Ciclo de uma requisição web</div>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">1. Usuário digita URL</div><div class="tl-body">Navegador processa o endereço</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">2. Navegador faz requisição HTTP ao servidor</div><div class="tl-body">Usando GET, POST ou outro método</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">3. Servidor responde</div><div class="tl-body">Envia arquivos HTML, CSS, JS</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">4. Navegador renderiza o HTML</div><div class="tl-body">Interpreta a estrutura da página</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">5. CSS é aplicado</div><div class="tl-body">Estilos e layout são calculados</div></div>
+      <div class="tl-item"><div class="tl-dot"></div><div class="tl-title">6. JavaScript executa</div><div class="tl-body">Adiciona interatividade via DOM</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== BINÁRIO ===================== -->
+<div class="section" id="s-binario">
+  <h2>Sistema Binário e Hardware</h2>
+  <p class="section-sub">Conversão decimal-binário, bits, transistores, RISC vs CISC</p>
+
+  <div class="card">
+    <div class="card-title"><div class="num">1</div> Base do sistema binário</div>
+    <table>
+      <tr><th>Conceito</th><th>Explicação</th></tr>
+      <tr><td>Bit</td><td>Menor unidade de dados. Valor 0 ou 1.</td></tr>
+      <tr><td>Transistor</td><td>Componente eletrônico que representa um bit (ligado=1 / desligado=0)</td></tr>
+      <tr><td>n bits</td><td>Pode representar <strong>2ⁿ</strong> valores diferentes (de 0 a 2ⁿ-1)</td></tr>
+      <tr><td>Mínimo de bits para N</td><td>Menor n tal que 2ⁿ ≥ N+1</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">2</div> Tabela de bits — decorar!</div>
+    <table>
+      <tr><th>Bits (n)</th><th>2ⁿ (valores possíveis)</th><th>Máximo representável</th><th>Exemplo</th></tr>
+      <tr><td>1</td><td>2</td><td>1</td><td>0 ou 1</td></tr>
+      <tr><td>2</td><td>4</td><td>3</td><td>0, 1, 2, 3</td></tr>
+      <tr><td>3</td><td>8</td><td>7</td><td>0 a 7</td></tr>
+      <tr><td>4</td><td>16</td><td>15</td><td>0 a 15</td></tr>
+      <tr style="background:#f0effc"><td><strong>5</strong></td><td><strong>32</strong></td><td><strong>31</strong></td><td>31 = 11111₂ <span class="badge badge-green">prova!</span></td></tr>
+      <tr style="background:#f0effc"><td><strong>6</strong></td><td><strong>64</strong></td><td><strong>63</strong></td><td>32=100000₂, 63=111111₂ <span class="badge badge-green">prova!</span></td></tr>
+      <tr style="background:#f0effc"><td><strong>7</strong></td><td><strong>128</strong></td><td><strong>127</strong></td><td>127 = 1111111₂ <span class="badge badge-green">prova!</span></td></tr>
+      <tr style="background:#f0effc"><td><strong>8</strong></td><td><strong>256</strong></td><td><strong>255</strong></td><td>255 = 11111111₂ <span class="badge badge-green">prova!</span></td></tr>
+    </table>
+    <div class="warn-box">⚠️ Para representar 32 precisam-se <strong>6 bits</strong> (não 5!). 5 bits cobrem apenas até 31. 32 = 100000 em binário → 6 dígitos = 6 bits.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">3</div> Conversão decimal → binário (método das divisões)</div>
+    <p>Divida por 2 sucessivamente. Leia os restos <strong>de baixo para cima</strong>.</p>
+    <div class="two-col">
+      <div>
+        <h4>Exemplo: 45</h4>
+        <pre>45 ÷ 2 = 22 resto <strong>1</strong>  ↑
+22 ÷ 2 = 11 resto <strong>0</strong>  |
+11 ÷ 2 =  5 resto <strong>1</strong>  |
+ 5 ÷ 2 =  2 resto <strong>1</strong>  |
+ 2 ÷ 2 =  1 resto <strong>0</strong>  |
+ 1 ÷ 2 =  0 resto <strong>1</strong>  ← começa aqui
+
+Resultado: 101101
+Verificação: 32+8+4+1 = 45 ✓</pre>
+      </div>
+      <div>
+        <h4>Exemplo: 127</h4>
+        <pre>127 ÷ 2 = 63 resto <strong>1</strong>  ↑
+ 63 ÷ 2 = 31 resto <strong>1</strong>  |
+ 31 ÷ 2 = 15 resto <strong>1</strong>  |
+ 15 ÷ 2 =  7 resto <strong>1</strong>  |
+  7 ÷ 2 =  3 resto <strong>1</strong>  |
+  3 ÷ 2 =  1 resto <strong>1</strong>  |
+  1 ÷ 2 =  0 resto <strong>1</strong>  ←
+
+Resultado: 1111111
+Verificação: 64+32+16+8+4+2+1=127✓</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">4</div> Exemplos diretos — todos de prova</div>
+    <table>
+      <tr><th>Decimal</th><th>Binário</th><th>Bits necessários</th><th>Verificação</th></tr>
+      <tr><td>13</td><td>1101</td><td>4</td><td>8+4+0+1=13</td></tr>
+      <tr><td>31</td><td>11111</td><td>5</td><td>16+8+4+2+1=31</td></tr>
+      <tr><td>32</td><td>100000</td><td>6</td><td>32=2⁵</td></tr>
+      <tr><td>45</td><td>101101</td><td>6</td><td>32+8+4+1=45</td></tr>
+      <tr><td>63</td><td>111111</td><td>6</td><td>32+16+8+4+2+1=63</td></tr>
+      <tr><td>127</td><td>1111111</td><td>7</td><td>64+32+16+8+4+2+1=127</td></tr>
+      <tr><td>255</td><td>11111111</td><td>8</td><td>128+64+32+16+8+4+2+1=255</td></tr>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">5</div> RISC vs CISC — arquiteturas de processador</div>
+    <table>
+      <tr><th>Característica</th><th>RISC</th><th>CISC</th></tr>
+      <tr><td>Instruções</td><td>Simples e uniformes</td><td>Complexas e variadas</td></tr>
+      <tr><td>Consumo de energia</td><td><span class="badge badge-green">Menor ← prova!</span></td><td>Maior</td></tr>
+      <tr><td>Registradores</td><td>Mais registradores</td><td>Menos registradores</td></tr>
+      <tr><td>Ciclos por instrução</td><td>Geralmente 1</td><td>Varia (1 a muitos)</td></tr>
+      <tr><td>Exemplos</td><td>ARM (celulares, Raspberry Pi)</td><td>x86, x64 (PCs, laptops)</td></tr>
+    </table>
+    <div class="info-box">O papel do processador: <strong>executa instruções, realiza cálculos e coordena as atividades do computador</strong>. Não é responsável por armazenamento permanente (HD/SSD) nem por dispositivos de E/S diretamente.</div>
+  </div>
+</div>
+
+<!-- ===================== ORGANIZAÇÕES ===================== -->
+<div class="section" id="s-org">
+  <h2>Organizações — Teoria e Gestão</h2>
+  <p class="section-sub">March & Simon, Taylor, estruturas formais/informais, níveis organizacionais</p>
+
+  <div class="card">
+    <div class="card-title"><div class="num">1</div> Definição central — March & Simon (1958)</div>
+    <div class="ok-box" style="font-size:15px">
+      Organizações são <strong>sistemas sociais abertos</strong> de inter-relações envolvendo pessoas, processos, tecnologias e recursos que produzem resultados.
+    </div>
+    <div class="rule-row" style="margin-top:12px"><div class="rule-icon ri-err">✗</div><span>Organizações <strong>não são</strong> apenas "coisas"</span></div>
+    <div class="rule-row"><div class="rule-icon ri-err">✗</div><span>Organizações <strong>não são</strong> apenas grupos</span></div>
+    <div class="rule-row"><div class="rule-icon ri-err">✗</div><span>Organizações <strong>não são</strong> sistemas exclusivamente técnicos</span></div>
+    <div class="rule-row"><div class="rule-icon ri-err">✗</div><span>Organizações <strong>não cuidam apenas</strong> de decisões departamentais</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">2</div> Duas perspectivas — devem ser integradas</div>
+    <div class="two-col">
+      <div class="col-box">
+        <h5>March & Simon (1958) — perspectiva social</h5>
+        <p>Visão subjetiva. Organização como sistema de interação humana e social. Comportamento, decisão, motivação.</p>
+      </div>
+      <div class="col-box">
+        <h5>Taylor — perspectiva técnica</h5>
+        <p>Visão objetiva. Eficiência produtiva, tarefas padronizadas, desempenho mensurável, divisão do trabalho.</p>
+      </div>
+    </div>
+    <div class="ok-box" style="margin-top:12px">A noção completa de organização <strong>integra AMBAS</strong> as perspectivas.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">3</div> Organizações formais vs informais</div>
+    <table>
+      <tr><th>Aspecto</th><th>Formal</th><th>Informal</th></tr>
+      <tr><td>Estrutura</td><td>Hierarquia definida e clara</td><td>Emergente, baseada em relações</td></tr>
+      <tr><td>Normas</td><td>Explícitas, documentadas, regulatórias</td><td>Implícitas, culturais — NÃO regulatórias!</td></tr>
+      <tr><td>Cargos</td><td>Definidos formalmente</td><td>Papéis sociais naturais</td></tr>
+      <tr><td>Exemplos</td><td>Empresa, universidade, hospital</td><td>Grupo de amigos, comunidade</td></tr>
+    </table>
+    <div class="err-box">❌ Alternativa errada clássica: "Organizações informais têm normas regulatórias e normativas formais" — FALSO! Organizações informais têm normas implícitas e culturais, NÃO regulatórias.</div>
+    <div class="err-box">❌ Outra pegadinha: "Organizações formais têm limitada divisão hierárquica" — FALSO! Formais têm hierarquia clara e definida.</div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">4</div> Níveis organizacionais</div>
+    <table>
+      <tr><th>Nível</th><th>Foco</th><th>Horizonte</th><th>Exemplo de decisão</th></tr>
+      <tr><td><strong>Estratégico</strong></td><td>Objetivos gerais, visão</td><td>Longo prazo</td><td>Entrar em novo mercado</td></tr>
+      <tr><td><strong>Tático</strong></td><td>Planos e coordenação</td><td>Médio prazo</td><td>Contratar 20 vendedores</td></tr>
+      <tr><td><strong>Operacional</strong></td><td>Tarefas do dia a dia</td><td>Curto prazo</td><td>Processar pedidos de hoje</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ===================== SISTEMA DE INFORMAÇÃO ===================== -->
+<div class="section" id="s-si">
+  <h2>Sistemas de Informação</h2>
+  <p class="section-sub">Definição, componentes, tipos e papel nas organizações</p>
+
+  <div class="card">
+    <div class="card-title"><div class="num">1</div> Definição correta de SI</div>
+    <div class="ok-box" style="font-size:15px">
+      Sistema de Informação = <strong>conjunto de elementos inter-relacionados</strong> que coleta, manipula, armazena e dissemina dados e informações, e fornece reação corretiva para alcançar um objetivo.
+    </div>
+    <div class="rule-row" style="margin-top:12px"><div class="rule-icon ri-err">✗</div><span>SI <strong>não é</strong> apenas conjunto de softwares</span></div>
+    <div class="rule-row"><div class="rule-icon ri-err">✗</div><span>SI <strong>não é</strong> apenas hardware — pessoas fazem parte!</span></div>
+    <div class="rule-row"><div class="rule-icon ri-err">✗</div><span>SI <strong>não exclui</strong> hardware — equipamentos físicos são elementos do sistema</span></div>
+    <div class="rule-row"><div class="rule-icon ri-ok">✓</div><span>Usuários finais, analistas, desenvolvedores e gestores são <strong>elementos do SI</strong></span></div>
+    <div class="rule-row"><div class="rule-icon ri-ok">✓</div><span>Programas, sistemas operacionais, aplicativos corporativos são <strong>elementos do SI</strong></span></div>
+    <div class="rule-row"><div class="rule-icon ri-ok">✓</div><span>Computadores, servidores, redes e dispositivos móveis são <strong>elementos do SI</strong> (hardware)</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">2</div> Componentes de um Sistema de Informação</div>
+    <div class="three-col">
+      <div class="col-box"><h5>👤 Pessoas</h5><p>Usuários finais, analistas, desenvolvedores, gestores, operadores</p></div>
+      <div class="col-box"><h5>⚙️ Processos</h5><p>Procedimentos, regras, políticas, fluxos de trabalho</p></div>
+      <div class="col-box"><h5>💾 Dados</h5><p>Dados brutos e informações processadas armazenadas</p></div>
+      <div class="col-box"><h5>🖥️ Software</h5><p>Programas, aplicações, sistemas operacionais, ERPs</p></div>
+      <div class="col-box"><h5>🔧 Hardware</h5><p>Computadores, servidores, redes, dispositivos móveis</p></div>
+      <div class="col-box"><h5>🌐 Redes</h5><p>Infraestrutura de comunicação, internet, intranet</p></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">3</div> Papel do processador no sistema</div>
+    <div class="ok-box">O processador <strong>executa instruções, realiza cálculos e coordena as atividades do computador</strong>.</div>
+    <table style="margin-top:12px">
+      <tr><th>Afirmativa</th><th>Correto?</th></tr>
+      <tr><td>Processador = armazenamento temporário de dados</td><td><span class="badge badge-red">Falso</span> — isso é a memória RAM</td></tr>
+      <tr><td>Processador = executa instruções e coordena atividades</td><td><span class="badge badge-green">Verdadeiro</span></td></tr>
+      <tr><td>Processador = gerencia dispositivos de E/S</td><td><span class="badge badge-red">Falso</span> — isso é o chipset/controladores</td></tr>
+      <tr><td>Processador = armazenamento a longo prazo</td><td><span class="badge badge-red">Falso</span> — isso é HD/SSD</td></tr>
+    </table>
+  </div>
+</div>
+
+<!-- ===================== DISCURSIVAS ===================== -->
+<div class="section" id="s-discursiva">
+  <h2>Guia Completo para Questões Discursivas</h2>
+  <p class="section-sub">Como estruturar respostas para máxima pontuação — laços, CSS e abstração de dados</p>
+
+  <div class="card">
+    <div class="card-title"><div class="num">1</div> Discursiva de laços aninhados — modelo completo</div>
+    <div class="ok-box" style="margin-bottom:14px"><strong>Estrutura ideal da resposta (5 partes):</strong></div>
+    <div class="rule-row"><div class="rule-icon ri-ok">1</div><span><strong>Explique o laço externo:</strong> "O laço externo for (i=1; i&lt;=7; i++) executa com i assumindo os valores 1, 2, 3, 4, 5, 6 e 7."</span></div>
+    <div class="rule-row"><div class="rule-icon ri-ok">2</div><span><strong>Explique a dependência:</strong> "O laço interno começa com j = i+1, portanto seu comportamento depende do valor atual de i."</span></div>
+    <div class="rule-row"><div class="rule-icon ri-ok">3</div><span><strong>Trace completo:</strong> Liste cada valor de i e quantas vezes o interno executa (inclua os zeros!)</span></div>
+    <div class="rule-row"><div class="rule-icon ri-ok">4</div><span><strong>Some:</strong> "Somando: 5+4+3+2+1+0+0 = 15"</span></div>
+    <div class="rule-row"><div class="rule-icon ri-ok">5</div><span><strong>Conclua:</strong> "Portanto, 'PUC Minas' é exibido 15 vezes ao total."</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">2</div> Discursiva de CSS — modelo completo</div>
+    <div class="rule-row"><div class="rule-icon ri-ok">a</div><span><strong>Hierarquia:</strong> "O CSS possui hierarquia de especificidade. O seletor de elemento (tag) tem menor prioridade. O de classe tem prioridade intermediária. O de ID tem maior prioridade entre os três."</span></div>
+    <div class="rule-row"><div class="rule-icon ri-ok">b</div><span><strong>Cor e justificativa:</strong> "A cor aplicada será [X], definida pelo seletor [Y]. O elemento possui os três seletores ativos, mas o ID tem maior especificidade."</span></div>
+    <div class="rule-row"><div class="rule-icon ri-ok">c</div><span><strong>Sobre a ordem:</strong> "A ordem em que as regras aparecem no arquivo CSS não altera o resultado quando os seletores têm especificidades diferentes."</span></div>
+    <div class="rule-row"><div class="rule-icon ri-ok">d</div><span><strong>Importância prática:</strong> "Compreender a especificidade evita conflitos inesperados de estilo, facilita a manutenção e permite prever qual regra será aplicada."</span></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">3</div> Discursiva de abstração de dados — modelo completo</div>
+    <pre><span class="comment">// Exemplo completo — Locadora de Filmes</span>
+<span class="kw">public class</span> <span class="type">Filme</span>
+{
+    <span class="comment">// Atributos PRIVADOS (encapsulamento)</span>
+    <span class="kw">private string</span> titulo;
+    <span class="kw">private string</span> genero;
+    <span class="kw">private int</span> anoLancamento;
+    <span class="kw">private bool</span> disponivel;
+    <span class="kw">private double</span> valorLocacao;
+
+    <span class="comment">// Construtor</span>
+    <span class="kw">public</span> <span class="fn">Filme</span>(<span class="type">string</span> titulo, <span class="type">string</span> genero, <span class="type">int</span> ano, <span class="type">double</span> valor)
+    {
+        <span class="kw">this</span>.titulo = titulo;
+        <span class="kw">this</span>.genero = genero;
+        <span class="kw">this</span>.anoLancamento = ano;
+        <span class="kw">this</span>.valorLocacao = valor;
+        <span class="kw">this</span>.disponivel = <span class="kw">true</span>; <span class="comment">// começa disponível</span>
+    }
+
+    <span class="comment">// Métodos PÚBLICOS</span>
+    <span class="kw">public bool</span> <span class="fn">Alugar</span>()
+    {
+        <span class="kw">if</span> (disponivel) {
+            disponivel = <span class="kw">false</span>;
+            <span class="kw">return true</span>; <span class="comment">// alugado com sucesso</span>
+        }
+        <span class="kw">return false</span>; <span class="comment">// não disponível</span>
+    }
+
+    <span class="kw">public void</span> <span class="fn">Devolver</span>()
+    {
+        disponivel = <span class="kw">true</span>;
+    }
+
+    <span class="kw">public string</span> <span class="fn">GetInfo</span>()
+    {
+        <span class="kw">return</span> titulo + <span class="str">" ("</span> + anoLancamento + <span class="str">") - "</span> + genero;
+    }
+
+    <span class="kw">public bool</span> <span class="fn">IsDisponivel</span>() => disponivel;
+}
+
+<span class="comment">// Criação de objeto e chamada de método</span>
+<span class="type">Filme</span> f1 = <span class="kw">new</span> <span class="fn">Filme</span>(<span class="str">"Matrix"</span>, <span class="str">"Ficção"</span>, 1999, 5.00);
+f1.<span class="fn">Alugar</span>();
+<span class="type">Console</span>.<span class="fn">WriteLine</span>(f1.<span class="fn">GetInfo</span>());</pre>
+    <div class="ok-box">
+      <strong>Pontos que garantem nota:</strong><br>
+      ✓ <code>private</code> nos atributos (encapsulamento)<br>
+      ✓ <code>public</code> nos métodos de interface<br>
+      ✓ Construtor para inicializar o objeto<br>
+      ✓ Criação de objeto com <code>new NomeDaClasse(...)</code><br>
+      ✓ Chamada de pelo menos um método no objeto<br>
+      ✓ Diferença entre classe (molde) e objeto (instância) explicada em texto
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><div class="num">4</div> Como explicar classe vs objeto na discursiva</div>
+    <div class="info-box">
+      <strong>Texto modelo para incluir na resposta:</strong><br><br>
+      "Uma <strong>classe</strong> é o molde ou template que define os atributos (características) e métodos (comportamentos) de um tipo de objeto. Ela não ocupa memória diretamente — é como a planta de uma casa.<br><br>
+      Um <strong>objeto</strong> é uma instância concreta criada a partir da classe, através do operador <code>new</code>. Ele ocupa memória em tempo de execução e tem seus próprios valores de atributos — é como a casa construída a partir da planta.<br><br>
+      O <strong>encapsulamento</strong> consiste em manter os atributos privados e expor apenas métodos públicos como interface, protegendo a consistência interna dos dados."
+    </div>
+  </div>
+</div>
+
+<!-- ===================== QUIZ ===================== -->
+<div class="section" id="s-quiz">
+  <h2>Simulado Completo 🎯</h2>
+  <p class="section-sub">20 questões cobrindo todos os temas — responda sem consultar!</p>
+  <div id="quiz-container"></div>
+</div>
+
+<!-- ===================== CHECKLIST ===================== -->
+<div class="section" id="s-check">
+  <h2>Checklist Final ✓</h2>
+  <p class="section-sub">Marque tudo que já domina — o que restar, revise!</p>
+  <div class="progress-bar-wrap"><div class="progress-bar" id="check-progress" style="width:0%"></div></div>
+  <div class="progress-pct" id="check-pct">0% concluído</div>
+  <div id="checklist-container"></div>
+  <div class="card" style="margin-top:20px">
+    <div class="card-title"><div class="num">!</div> Dicas finais para a prova</div>
+    <div class="rule-row"><div class="rule-icon ri-ok">✓</div><span><strong>Laços:</strong> sempre faça o trace linha por linha, não tente calcular de cabeça</span></div>
+    <div class="rule-row"><div class="rule-icon ri-ok">✓</div><span><strong>CSS:</strong> se tiver ID no elemento, ele vence — fim da discussão</span></div>
+    <div class="rule-row"><div class="rule-icon ri-ok">✓</div><span><strong>Arquivos:</strong> se a questão pedir "manter conteúdo", a resposta é StreamWriter com true</span></div>
+    <div class="rule-row"><div class="rule-icon ri-ok">✓</div><span><strong>Discursiva:</strong> pontos parciais contam — mostre seu raciocínio mesmo incompleto</span></div>
+    <div class="rule-row"><div class="rule-icon ri-ok">✓</div><span><strong>Binário:</strong> 32 precisa de 6 bits (não 5!) — 5 bits só chegam até 31</span></div>
+    <div class="rule-row"><div class="rule-icon ri-ok">✓</div><span><strong>C#:</strong> a pegadinha sempre é dizer que atributos são public por padrão — são private!</span></div>
+    <div class="rule-row"><div class="rule-icon ri-warn">!</div><span><strong>StreamReader</strong> não tem parâmetro append — se a questão colocar isso, está errado</span></div>
+    <div class="rule-row"><div class="rule-icon ri-warn">!</div><span><strong>Modularização:</strong> o que NÃO é benefício = aumento de complexidade</span></div>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<script>
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('s-'+id).classList.add('active');
+  const map={cs:0,estruturas:1,arquivos:2,algo:3,css:4,web:5,binario:6,org:7,si:8,discursiva:9,quiz:10,check:11};
+  if(map[id]!==undefined) document.querySelectorAll('.nav-btn')[map[id]].classList.add('active');
+  window.scrollTo(0,0);
+}
+
+setInterval(()=>{
+  const n=new Date();
+  document.getElementById('clock').textContent=n.toLocaleTimeString('pt-BR');
+},1000);
+
+const questions=[
+  {q:'Qual o modificador de acesso padrão para atributos em C#?', opts:['public','protected','private','internal'], ans:2, exp:'Em C#, membros (atributos e métodos) sem modificador explícito são private por padrão.'},
+  {q:'Marque a afirmativa VERDADEIRA sobre membros de uma classe C#:', opts:['Um membro public só pode acessar outros membros public','Atributos são public por padrão','Um membro public pode acessar atributos private da mesma classe','Membros private podem ser acessados por qualquer namespace'], ans:2, exp:'Dentro da mesma classe, membros se acessam mutuamente sem restrição de visibilidade.'},
+  {q:'Qual instrução abre arquivo para escrita MANTENDO o conteúdo existente?', opts:['new StreamWriter("f.txt")','new StreamWriter("f.txt", false)','new StreamWriter("f.txt", true)','new StreamReader("f.txt", true)'], ans:2, exp:'true = acrescenta ao final. false ou sem parâmetro = sobrescreve. StreamReader não tem parâmetro append.'},
+  {q:'O que StreamReader("dados.txt") faz?', opts:['Cria arquivo para leitura e escrita','Abre arquivo para leitura — sem parâmetro append','Abre arquivo para escrita sobrescrevendo','Acrescenta ao final do arquivo'], ans:1, exp:'StreamReader é exclusivamente para leitura. Não possui parâmetro append.'},
+  {q:'Qual seletor CSS tem MAIOR especificidade?', opts:['p','div.menu','#cabecalho','.destaque:hover'], ans:2, exp:'ID (#cabecalho) tem pontuação (0,1,0) — sempre supera classe e elemento.'},
+  {q:'A ordem das regras no arquivo CSS...', opts:['Sempre determina qual regra vence','Nunca importa — só o tipo de seletor importa (para seletores diferentes)','Importa apenas para IDs','Importa apenas para classes'], ans:1, exp:'Quando os seletores têm especificidades diferentes, a ordem não importa. O tipo de seletor determina o vencedor.'},
+  {q:'Quantos bits para representar o número 32?', opts:['4','5','6','7'], ans:2, exp:'5 bits representam de 0 a 31. Para incluir o 32, precisamos de 6 bits (2⁶=64 valores, 0 a 63).'},
+  {q:'Qual é a representação binária de 45?', opts:['101011','101101','110101','100101'], ans:1, exp:'45 = 32+8+4+1 = 2⁵+2³+2²+2⁰ = 101101. Verificação: 32+8+4+1=45 ✓'},
+  {q:'Segundo March & Simon (1958), organizações são:', opts:['Estruturas hierárquicas rígidas e objetivas','Sistemas sociais abertos de inter-relações','Grupos formais com normas regulatórias','Sistemas exclusivamente técnicos e produtivos'], ans:1, exp:'March & Simon (1958): organizações são sistemas sociais abertos envolvendo pessoas, processos, tecnologias e recursos.'},
+  {q:'Qual alternativa sobre organizações informais é CORRETA?', opts:['Têm hierarquia bem definida','Têm normas regulatórias formais','Têm normas implícitas e culturais','Existem apenas em empresas'], ans:2, exp:'Organizações informais têm normas implícitas e culturais, não regulatórias. Estrutura emergente por relações.'},
+  {q:'Forma mais recomendada de incluir JavaScript no HTML:', opts:['Inline (onclick="...")','Arquivo externo (<script src>)','Dentro do CSS','Dentro do próprio XML'], ans:1, exp:'Arquivo externo: separa responsabilidades, permite cache, reutilizável em múltiplas páginas, facilita manutenção.'},
+  {q:'O que é XML?', opts:['Linguagem de programação para web','Linguagem de marcação para transferência e armazenamento de dados','Framework JavaScript','Linguagem de estilo como CSS'], ans:1, exp:'XML (eXtensible Markup Language) é linguagem de marcação, não de programação, criada para transferência e armazenamento de dados semiestruturados.'},
+  {q:'Qual afirmativa sobre estruturas de dados é CORRETA?', opts:['int[] é heterogênea pois pode receber conversões de tipo','struct Produto é homogênea','int[] é homogênea — armazena apenas um tipo','struct pode armazenar apenas um tipo de dado'], ans:2, exp:'Vetores (int[]) são homogêneos — armazenam apenas um tipo. Struct é heterogênea — armazena múltiplos tipos.'},
+  {q:'Quantas vezes "PUC" é exibido? for(i=1;i<=6) / for(j=i;j<=5)', opts:['10','12','15','18'], ans:2, exp:'Trace: i=1→5, i=2→4, i=3→3, i=4→2, i=5→1, i=6→0. Total: 5+4+3+2+1+0=15.'},
+  {q:'No código: soma=0; for(i=0;i<5) for(j=i;j<4) soma+=(i*j) — valor final de soma:', opts:['15','20','25','30'], ans:2, exp:'i=0:0, i=1:1+2+3=6, i=2:4+6=10, i=3:9, i=4:não executa. Total: 0+6+10+9=25.'},
+  {q:'Qual benefício NÃO está associado à modularização?', opts:['Reutilização de código','Testabilidade','Aumento da complexidade','Facilidade de manutenção'], ans:2, exp:'Modularização REDUZ complexidade. O benefício errado listado é "aumento da complexidade".'},
+  {q:'Sistema de Informação é:', opts:['Apenas softwares que processam dados','Conjunto de computadores e sistemas operacionais','Elementos inter-relacionados que coletam, manipulam, armazenam e disseminam dados','Grupo de pessoas que gerencia informações'], ans:2, exp:'SI envolve elementos inter-relacionados: pessoas, processos, dados, software, hardware e redes.'},
+  {q:'Sobre RISC vs CISC, qual é VERDADEIRO?', opts:['RISC tem maior consumo de energia','RISC tem menos registradores que CISC','RISC tem menor consumo de energia que CISC','CISC usa instruções mais simples que RISC'], ans:2, exp:'RISC tem instruções mais simples e geralmente menor consumo de energia. ARM (RISC) é usado em celulares justamente pela eficiência energética.'},
+  {q:'O que faz o método CalcularValorTotal correto para ItemCompra?', opts:['return Quantidade / PrecoUnitario','void e imprime o resultado','return PrecoUnitario * Quantidade (retorno decimal)','return PrecoUnitario * Quantidade (retorno void)'], ans:2, exp:'Deve retornar decimal (não void), usar multiplicação (não divisão), e PrecoUnitario deve ser decimal (não int).'},
+  {q:'Método HTTP que aplica modificações PARCIAIS em um recurso:', opts:['GET','POST','PUT','PATCH'], ans:3, exp:'PATCH aplica modificações parciais. PUT substitui o recurso inteiro. GET consulta. POST envia dados no corpo.'},
+];
+
+let answers=new Array(questions.length).fill(null);
+function renderQuiz(){
+  const c=document.getElementById('quiz-container');
+  if(!c)return;
+  const answered=answers.filter(a=>a!==null).length;
+  let h=`<div class="progress-bar-wrap"><div class="progress-bar" style="width:${Math.round(answered/questions.length*100)}%"></div></div>`;
+  h+=`<p style="font-size:13px;color:#888;margin-bottom:20px">${answered}/${questions.length} respondidas</p>`;
+  questions.forEach((q,qi)=>{
+    h+=`<div class="quiz-wrap"><div class="q-card"><div class="q-text">${qi+1}. ${q.q}</div>`;
+    q.opts.forEach((opt,oi)=>{
+      let cls='q-opt';
+      if(answers[qi]!==null){
+        if(oi===q.ans) cls+=' correct';
+        else if(answers[qi]===oi) cls+=' wrong';
+      }
+      const dis=answers[qi]!==null?'disabled':'';
+      h+=`<button class="${cls}" ${dis} onclick="answerQ(${qi},${oi})">${String.fromCharCode(65+oi)}) ${opt}</button>`;
+    });
+    if(answers[qi]!==null){
+      const ok=answers[qi]===q.ans;
+      h+=`<div class="q-feedback ${ok?'ok':'err'}">${ok?'✓ Correto! ':'✗ Errado. '}${q.exp}</div>`;
+    }
+    h+=`</div></div>`;
+  });
+  if(answers.every(a=>a!==null)){
+    const score=answers.filter((a,i)=>a===questions[i].ans).length;
+    const pct=Math.round(score/questions.length*100);
+    let msg=pct>=90?'Excelente! Você está muito bem preparado! 🎉':pct>=70?'Muito bom! Revise os temas que errou.':pct>=50?'Bom progresso. Ainda há espaço para melhorar.':'Volte ao guia e revise todos os temas antes da prova.';
+    h+=`<div class="score-card"><div class="score-num">${score}/${questions.length}</div><div class="score-label">${pct}% de acerto</div><div class="score-msg">${msg}</div><button class="btn btn-primary" style="margin-top:16px" onclick="resetQuiz()">Refazer simulado</button></div>`;
+  }
+  c.innerHTML=h;
+}
+function answerQ(qi,oi){ answers[qi]=oi; renderQuiz(); }
+function resetQuiz(){ answers=new Array(questions.length).fill(null); renderQuiz(); window.scrollTo(0,0); }
+renderQuiz();
+
+const checkData=[
+  {section:'C# — Visibilidade e OOP', items:['Atributos e métodos são private por padrão','Membro public PODE acessar private da mesma classe','Membro private PODE acessar public da mesma classe','Encapsulamento: atributos private, métodos public','Construtor tem mesmo nome da classe, sem tipo de retorno','Propriedades: get/set com validação possível','int.Parse(Console.ReadLine()) para ler inteiro','Classe = molde; Objeto = instância criada com new']},
+  {section:'Estruturas de Dados', items:['int[], string[], double[,] são homogêneas (um tipo)','struct é heterogênea (múltiplos tipos)','Conversão de tipo não torna vetor heterogêneo','Acesso em array: por índice arr[0]','Acesso em struct: por campo p.Nome']},
+  {section:'Arquivos C#', items:['StreamWriter("f.txt", true) = acrescenta ao final','StreamWriter("f.txt") ou false = sobrescreve','StreamReader = apenas leitura, SEM parâmetro append','Write() = sem quebra; WriteLine() = com quebra','Close() é obrigatório (ou usar bloco using)']},
+  {section:'Laços Aninhados', items:['Fazer trace linha por linha para cada i','Laço interno com j=i ou j=i+1 depende do externo','Incluir os zeros no trace (quando não executa)','Somar todas as execuções do laço interno','Exercício: for(i=1;i<=7)/for(j=i+1;j<=6) = 15','Exercício: for(i=1;i<=6)/for(j=i;j<=5) = 15','Exercício: soma=0/for(i=0;i<5)/for(j=i;j<4)/(i*j) = 25']},
+  {section:'CSS Especificidade', items:['ID > Classe > Tag/Elemento','A ordem no arquivo CSS não importa (para seletores diferentes)','!important sobrepõe tudo (usar com cautela)','Inline style supera ID','Pseudo-classe (:hover) tem mesma força que classe']},
+  {section:'Sistema Binário', items:['5 bits: máximo 31 (11111)','6 bits: máximo 63 (111111) — 32 precisa de 6 bits!','7 bits: máximo 127','8 bits: máximo 255','Conversão: divisões por 2, ler restos de baixo pra cima','45 = 101101; 127 = 1111111; 255 = 11111111','RISC = menor consumo de energia que CISC']},
+  {section:'Web, HTTP e Tecnologias', items:['HTML = estrutura, CSS = estilo, JS = interatividade','JS baseada em ECMAScript (ES)','XML = marcação para transferência/armazenamento (não é prog.)','3 formas de JS: externo (melhor) > interno > inline','Arquivo externo: cache, reutilizável, separação de responsabilidades','GET = consulta dados; POST = envia no corpo; PUT = substitui; PATCH = parcial','Favoritos não funcionam com POST (dados ficam no corpo)']},
+  {section:'Organizações', items:['March & Simon: sistemas sociais abertos','Integra perspectiva social (M&S) + técnica (Taylor)','Formais: hierarquia definida, normas explícitas','Informais: normas implícitas/culturais, NÃO regulatórias','Estratégico = longo prazo; Tático = médio; Operacional = curto']},
+  {section:'Sistemas de Informação', items:['SI = elementos inter-relacionados que coletam, manipulam, armazenam e disseminam dados','Pessoas, processos, software e hardware são todos elementos do SI','Processador: executa instruções, realiza cálculos, coordena atividades','Modularização NÃO aumenta complexidade — reduz!']},
+];
+
+function renderChecklist(){
+  const c=document.getElementById('checklist-container');
+  if(!c)return;
+  let h='';
+  checkData.forEach((sec,si)=>{
+    h+=`<div class="check-section-title">${sec.section}</div><div class="card">`;
+    sec.items.forEach((item,ii)=>{
+      const id=`chk_${si}_${ii}`;
+      h+=`<label class="checklist-item" id="lbl_${si}_${ii}"><input type="checkbox" id="${id}" onchange="updateChecklist()"><span>${item}</span></label>`;
+    });
+    h+='</div>';
+  });
+  c.innerHTML=h;
+}
+function updateChecklist(){
+  const all=document.querySelectorAll('#checklist-container input[type=checkbox]');
+  const done=[...all].filter(i=>i.checked).length;
+  const pct=Math.round(done/all.length*100);
+  document.getElementById('check-progress').style.width=pct+'%';
+  document.getElementById('check-pct').textContent=`${pct}% concluído (${done}/${all.length} itens)`;
+  all.forEach(input=>{
+    const lbl=input.closest('.checklist-item');
+    if(input.checked) lbl.classList.add('done');
+    else lbl.classList.remove('done');
+  });
+}
+renderChecklist();
+</script>
+</body>
+</html>
